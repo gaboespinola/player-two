@@ -316,26 +316,37 @@ function renderGadget(id: GadgetIconId) {
         </g>
       );
 
-    case 'ram_stick':
+    case 'snes_cart':
       return (
         <g>
-          {/* Heatspreader */}
+          {/* Outer Super Nintendo cartridge silhouette with side notch columns */}
           <path
-            d="M28 46 L38 38 H202 L212 46 V86 H28 Z"
+            d="M46 24 H194 V104 H46 Z"
             fill={fill}
             stroke={stroke}
             strokeWidth="2"
             strokeLinejoin="round"
           />
-          {/* Top fin accent */}
-          <line x1="42" y1="44" x2="198" y2="44" stroke={accent} strokeWidth="2.5" />
-          {/* Branding lines */}
-          <text x="120" y="68" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontSize="11" fontWeight="700">
-            DDR5 · 6000 MT/s
+          {/* Classic SNES front ridges */}
+          <line x1="66" y1="24" x2="66" y2="104" stroke={detail} strokeWidth="1.5" />
+          <line x1="174" y1="24" x2="174" y2="104" stroke={detail} strokeWidth="1.5" />
+          {/* Side grip grooves */}
+          {[36, 46, 56].map((y) => (
+            <g key={y} stroke={detail} strokeWidth="1.4">
+              <line x1="51" y1={y} x2="61" y2={y} />
+              <line x1="179" y1={y} x2="189" y2={y} />
+            </g>
+          ))}
+          {/* Label plate */}
+          <rect x="74" y="34" width="92" height="56" rx="4" fill={accent} fillOpacity="0.16" stroke={accent} strokeWidth="1.8" />
+          <text x="120" y="59" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontWeight="700" fontSize="14">
+            SNES
           </text>
-          {/* Gold contacts + notch */}
-          <rect x="34" y="86" width="78" height="10" fill={accent} fillOpacity="0.3" stroke={accent} strokeWidth="1.4" />
-          <rect x="120" y="86" width="86" height="10" fill={accent} fillOpacity="0.3" stroke={accent} strokeWidth="1.4" />
+          <text x="120" y="74" textAnchor="middle" fill={accent} fontFamily="var(--font-mono)" fontSize="8.5">
+            16-BIT CART
+          </text>
+          {/* Bottom lock notch */}
+          <rect x="86" y="96" width="68" height="8" rx="1.5" stroke={detail} strokeWidth="1.3" />
         </g>
       );
 
@@ -421,20 +432,31 @@ function renderGadget(id: GadgetIconId) {
         </g>
       );
 
-    case 'gpu_dual':
+    case 'ps1_console':
       return (
         <g>
-          {/* Bracket */}
-          <path d="M36 28 H44 V104 H36" stroke={detail} strokeWidth="2" />
-          {/* Shroud */}
-          <rect x="44" y="34" width="160" height="60" rx="5" fill={fill} stroke={stroke} strokeWidth="2" />
-          {/* Two fans */}
-          <circle cx="90" cy="64" r="22" stroke={accent} strokeWidth="1.8" />
-          <circle cx="90" cy="64" r="6" fill={accent} />
-          <circle cx="156" cy="64" r="22" stroke={accent} strokeWidth="1.8" />
-          <circle cx="156" cy="64" r="6" fill={accent} />
-          {/* PCIe slot */}
-          <rect x="64" y="94" width="62" height="8" fill={accent} fillOpacity="0.3" stroke={accent} strokeWidth="1.3" />
+          {/* Classic PS1 top-down chassis */}
+          <rect x="44" y="20" width="152" height="90" rx="5" fill={fill} stroke={stroke} strokeWidth="2" />
+          {/* Side vent grooves */}
+          {[32, 42, 52, 62, 72].map((y) => (
+            <g key={y} stroke={detail} strokeWidth="1.4">
+              <line x1="48" y1={y} x2="58" y2={y} />
+              <line x1="182" y1={y} x2="192" y2={y} />
+            </g>
+          ))}
+          {/* Iconic circular CD lid */}
+          <circle cx="120" cy="60" r="33" fill={accent} fillOpacity="0.12" stroke={accent} strokeWidth="1.8" />
+          <circle cx="120" cy="60" r="24" stroke={detail} strokeWidth="1.2" strokeDasharray="3 3" />
+          <text x="120" y="64" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontSize="11" fontWeight="700">
+            PS1
+          </text>
+          {/* Power & Reset buttons (left), Open button (right) */}
+          <circle cx="72" cy="88" r="7" stroke={stroke} strokeWidth="1.6" />
+          <circle cx="72" cy="69" r="3.5" fill={alt} />
+          <circle cx="168" cy="88" r="7" stroke={accent} strokeWidth="1.6" />
+          {/* Front memory/controller port notches */}
+          <rect x="92" y="103" width="22" height="7" rx="1" stroke={detail} strokeWidth="1.3" />
+          <rect x="126" y="103" width="22" height="7" rx="1" stroke={detail} strokeWidth="1.3" />
         </g>
       );
 
@@ -476,18 +498,22 @@ function renderGadget(id: GadgetIconId) {
         </g>
       );
 
-    case 'gpu_triple':
+    case 'macbook_air':
       return (
         <g>
-          <path d="M22 26 H30 V106 H22" stroke={detail} strokeWidth="2" />
-          <rect x="30" y="34" width="188" height="60" rx="5" fill={fill} stroke={stroke} strokeWidth="2" />
-          {[68, 124, 180].map((cx) => (
-            <g key={cx}>
-              <circle cx={cx} cy="64" r="20" stroke={accent} strokeWidth="1.8" />
-              <circle cx={cx} cy="64" r="5" fill={accent} />
-            </g>
-          ))}
-          <rect x="52" y="94" width="66" height="8" fill={accent} fillOpacity="0.3" stroke={accent} strokeWidth="1.3" />
+          {/* Thin MacBook Air lid */}
+          <rect x="52" y="24" width="136" height="76" rx="6" fill={fill} stroke={stroke} strokeWidth="2" />
+          <rect x="58" y="30" width="124" height="64" rx="2.5" stroke={detail} strokeWidth="1.3" />
+          {/* Camera notch */}
+          <rect x="108" y="30" width="24" height="5" rx="1.5" fill={detail} />
+          {/* Diagonal dimension line */}
+          <line x1="60" y1="92" x2="180" y2="33" stroke={accent} strokeWidth="1.8" strokeDasharray="5 3" />
+          <text x="120" y="66" textAnchor="middle" fill={accent} fontFamily="var(--font-mono)" fontWeight="700" fontSize="10.5">
+            13.6&quot; AIR
+          </text>
+          {/* Ultra-slim base */}
+          <path d="M38 100 H202 L197 107 H43 Z" fill={fill} stroke={stroke} strokeWidth="1.8" />
+          <line x1="108" y1="103.5" x2="132" y2="103.5" stroke={alt} strokeWidth="1.8" strokeLinecap="round" />
         </g>
       );
 
