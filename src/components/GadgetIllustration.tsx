@@ -47,40 +47,43 @@ function renderGadget(id: GadgetIconId) {
   const alt = 'var(--accent-alt)';
 
   switch (id) {
-    case 'smd_led':
+    case 'gb_power_led':
       return (
         <g>
-          {/* PCB trace pads */}
-          <line x1="36" y1="64" x2="72" y2="64" stroke={detail} strokeWidth="2" />
-          <line x1="168" y1="64" x2="204" y2="64" stroke={detail} strokeWidth="2" />
-          <rect x="70" y="42" width="100" height="44" rx="5" fill={fill} stroke={stroke} strokeWidth="2" />
-          {/* Solder end caps */}
-          <rect x="70" y="42" width="18" height="44" rx="3" fill={detail} stroke={stroke} strokeWidth="1.5" />
-          <rect x="152" y="42" width="18" height="44" rx="3" fill={detail} stroke={stroke} strokeWidth="1.5" />
-          {/* Emitter die */}
-          <rect x="103" y="51" width="34" height="26" rx="4" fill={accent} fillOpacity="0.22" stroke={accent} strokeWidth="2" />
-          <circle cx="120" cy="64" r="5" fill={accent} />
-          <text x="120" y="30" textAnchor="middle" fill={detail} fontFamily="var(--font-mono)" fontSize="9">
-            0805 LED · 2.0 MM
+          {/* Zoomed Game Boy DMG screen bezel corner */}
+          <rect x="34" y="20" width="172" height="88" rx="8" fill={fill} stroke={stroke} strokeWidth="2" />
+          {/* Screen inner frame on the right */}
+          <rect x="116" y="30" width="80" height="68" rx="3" fill={alt} fillOpacity="0.12" stroke={detail} strokeWidth="1.5" />
+          <text x="156" y="68" textAnchor="middle" fill={detail} fontFamily="var(--font-mono)" fontSize="9">
+            DMG-01
+          </text>
+          {/* Glowing battery LED dot */}
+          <circle cx="74" cy="58" r="14" fill={accent} fillOpacity="0.16" stroke={accent} strokeWidth="1.4" strokeDasharray="3 3" />
+          <circle cx="74" cy="58" r="6" fill={accent} />
+          <text x="74" y="88" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontSize="9" fontWeight="700">
+            BATTERY
           </text>
         </g>
       );
 
-    case 'm2_screw':
+    case 'gb_start_select':
       return (
         <g>
-          {/* Screw head */}
-          <ellipse cx="120" cy="36" rx="34" ry="11" fill={fill} stroke={stroke} strokeWidth="2" />
-          <path d="M86 36 v10 c0 6 15 11 34 11 s34 -5 34 -11 v-10" fill={fill} stroke={stroke} strokeWidth="2" />
-          {/* Phillips cross */}
-          <line x1="108" y1="36" x2="132" y2="36" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
-          <line x1="120" y1="31" x2="120" y2="41" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
-          {/* Threaded shaft */}
-          <rect x="107" y="57" width="26" height="48" rx="4" fill={fill} stroke={stroke} strokeWidth="2" />
-          <line x1="107" y1="67" x2="133" y2="64" stroke={detail} strokeWidth="1.5" />
-          <line x1="107" y1="77" x2="133" y2="74" stroke={detail} strokeWidth="1.5" />
-          <line x1="107" y1="87" x2="133" y2="84" stroke={detail} strokeWidth="1.5" />
-          <line x1="107" y1="97" x2="133" y2="94" stroke={detail} strokeWidth="1.5" />
+          {/* Lower Game Boy bezel silhouette */}
+          <rect x="34" y="22" width="172" height="84" rx="10" fill={fill} stroke={stroke} strokeWidth="1.8" />
+          {/* Two angled pill buttons */}
+          <g transform="rotate(-24 94 60)">
+            <rect x="70" y="53" width="48" height="14" rx="7" fill={accent} fillOpacity="0.22" stroke={accent} strokeWidth="2" />
+          </g>
+          <g transform="rotate(-24 148 60)">
+            <rect x="124" y="53" width="48" height="14" rx="7" fill={fill} stroke={stroke} strokeWidth="2" />
+          </g>
+          <text x="92" y="92" textAnchor="middle" fill={accent} fontFamily="var(--font-mono)" fontSize="9" fontWeight="700">
+            SELECT
+          </text>
+          <text x="148" y="92" textAnchor="middle" fill={detail} fontFamily="var(--font-mono)" fontSize="9" fontWeight="700">
+            START
+          </text>
         </g>
       );
 
@@ -239,31 +242,23 @@ function renderGadget(id: GadgetIconId) {
         </g>
       );
 
-    case 'nvme_ssd':
+    case 'gba_sp':
       return (
         <g>
-          {/* M.2 2280 board */}
-          <rect x="34" y="42" width="172" height="44" rx="3" fill={fill} stroke={stroke} strokeWidth="2" />
-          {/* M-key gold pins on left */}
-          <g stroke={accent} strokeWidth="2">
-            <line x1="38" y1="48" x2="46" y2="48" />
-            <line x1="38" y1="54" x2="46" y2="54" />
-            <line x1="38" y1="60" x2="46" y2="60" />
-            <line x1="38" y1="72" x2="46" y2="72" />
-            <line x1="38" y1="78" x2="46" y2="78" />
-          </g>
-          {/* Controller + NAND packages */}
-          <rect x="58" y="50" width="24" height="28" rx="2" stroke={alt} strokeWidth="1.6" />
-          <rect x="92" y="48" width="42" height="32" rx="2" fill={accent} fillOpacity="0.16" stroke={accent} strokeWidth="1.6" />
-          <rect x="142" y="48" width="42" height="32" rx="2" fill={accent} fillOpacity="0.16" stroke={accent} strokeWidth="1.6" />
-          <text x="113" y="67" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontSize="8.5" fontWeight="700">
-            NVMe
+          {/* Clamshell folded GBA SP square chassis */}
+          <rect x="74" y="18" width="92" height="92" rx="10" fill={fill} stroke={stroke} strokeWidth="2" />
+          {/* Top hinge cylinder */}
+          <rect x="74" y="18" width="92" height="16" rx="7" fill={fill} stroke={stroke} strokeWidth="1.8" />
+          <line x1="94" y1="18" x2="94" y2="34" stroke={detail} strokeWidth="1.4" />
+          <line x1="146" y1="18" x2="146" y2="34" stroke={detail} strokeWidth="1.4" />
+          {/* Center clamshell emblem */}
+          <rect x="92" y="52" width="56" height="24" rx="12" fill={accent} fillOpacity="0.16" stroke={accent} strokeWidth="1.6" />
+          <text x="120" y="67" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="700">
+            GBA SP
           </text>
-          <text x="163" y="67" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontSize="8.5" fontWeight="700">
-            2280
-          </text>
-          {/* Standoff semi-circle */}
-          <path d="M206 58 A6 6 0 0 0 206 70" stroke={stroke} strokeWidth="1.8" />
+          {/* Side power / charge LEDs */}
+          <circle cx="155" cy="96" r="2.5" fill={alt} />
+          <circle cx="147" cy="96" r="2.5" fill={accent} />
         </g>
       );
 
@@ -460,18 +455,31 @@ function renderGadget(id: GadgetIconId) {
         </g>
       );
 
-    case 'keyboard_60':
+    case 'n64_console':
       return (
         <g>
-          <rect x="34" y="36" width="172" height="60" rx="6" fill={fill} stroke={stroke} strokeWidth="2" />
-          {/* 5 rows of compact 60% keys */}
-          {[44, 54, 64, 74].map((y) => (
-            <line key={y} x1="42" y1={y} x2="198" y2={y} stroke={detail} strokeWidth="5" strokeDasharray="8 3" />
+          {/* Classic sculpted N64 console silhouette with front rounded pods */}
+          <path
+            d="M42 42 C42 28 56 22 78 22 H162 C184 22 198 28 198 42 V86 C198 102 184 108 168 108 H152 L144 96 H96 L88 108 H72 C56 108 42 102 42 86 Z"
+            fill={fill}
+            stroke={stroke}
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          {/* Cartridge slot */}
+          <rect x="82" y="34" width="76" height="14" rx="3" fill={accent} fillOpacity="0.18" stroke={accent} strokeWidth="1.6" />
+          {/* Expansion pak lid */}
+          <rect x="98" y="54" width="44" height="16" rx="2.5" stroke={detail} strokeWidth="1.4" />
+          {/* Power & Reset switches */}
+          <rect x="58" y="56" width="14" height="18" rx="3" stroke={stroke} strokeWidth="1.5" />
+          <circle cx="174" cy="66" r="6" stroke={alt} strokeWidth="1.6" />
+          {/* 4 front controller ports */}
+          {[68, 92, 148, 172].map((cx) => (
+            <circle key={cx} cx={cx} cy="94" r="4.5" stroke={detail} strokeWidth="1.4" />
           ))}
-          {/* Spacebar row */}
-          <line x1="42" y1="85" x2="72" y2="85" stroke={detail} strokeWidth="5" strokeDasharray="8 3" />
-          <line x1="78" y1="85" x2="156" y2="85" stroke={accent} strokeWidth="5" strokeLinecap="round" />
-          <line x1="162" y1="85" x2="198" y2="85" stroke={detail} strokeWidth="5" strokeDasharray="8 3" />
+          <text x="120" y="88" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontSize="9.5" fontWeight="700">
+            N64
+          </text>
         </g>
       );
 
@@ -517,18 +525,26 @@ function renderGadget(id: GadgetIconId) {
         </g>
       );
 
-    case 'keyboard_tkl':
+    case 'ps3_launch':
       return (
         <g>
-          <rect x="24" y="34" width="192" height="64" rx="5" fill={fill} stroke={stroke} strokeWidth="2" />
-          {/* Main block */}
-          {[44, 54, 64, 74].map((y) => (
-            <line key={y} x1="32" y1={y} x2="170" y2={y} stroke={detail} strokeWidth="4.5" strokeDasharray="7 3" />
-          ))}
-          <line x1="62" y1="86" x2="132" y2="86" stroke={accent} strokeWidth="5" strokeLinecap="round" />
-          {/* Nav cluster + arrows */}
-          <rect x="178" y="42" width="30" height="20" rx="2" stroke={alt} strokeWidth="1.4" />
-          <path d="M193 74 L193 88 M183 84 L203 84" stroke={alt} strokeWidth="3.5" strokeLinecap="round" />
+          {/* Iconic curved dome-top Launch PS3 chassis */}
+          <path
+            d="M34 46 C58 24 182 24 206 46 V94 C206 99 202 102 196 102 H44 C38 102 34 99 34 94 Z"
+            fill={fill}
+            stroke={stroke}
+            strokeWidth="2"
+          />
+          {/* Signature chrome trim band */}
+          <line x1="36" y1="68" x2="204" y2="68" stroke={accent} strokeWidth="2.2" />
+          {/* Curved deck lettering */}
+          <text x="120" y="55" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontSize="11" fontWeight="700" letterSpacing="0.14em">
+            PLAYSTATION 3
+          </text>
+          {/* Slot-load Blu-ray tray & touch power/eject indicators */}
+          <line x1="78" y1="84" x2="152" y2="84" stroke={detail} strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="176" cy="84" r="3" fill={alt} />
+          <circle cx="188" cy="84" r="3" fill={accent} />
         </g>
       );
 
@@ -591,20 +607,28 @@ function renderGadget(id: GadgetIconId) {
         </g>
       );
 
-    case 'aio_cooler':
+    case 'genesis_cd':
       return (
         <g>
-          {/* 360mm radiator bar */}
-          <rect x="26" y="40" width="188" height="48" rx="4" fill={fill} stroke={stroke} strokeWidth="2" />
-          {[62, 120, 178].map((cx) => (
-            <g key={cx}>
-              <circle cx={cx} cy="64" r="18" stroke={alt} strokeWidth="1.6" />
-              <circle cx={cx} cy="64" r="4.5" fill={alt} />
-            </g>
-          ))}
-          {/* Tubes looping below */}
-          <path d="M44 88 C44 106 88 106 106 96" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M56 88 C56 100 92 100 106 90" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
+          {/* Left: Sega Genesis deck */}
+          <rect x="22" y="28" width="102" height="74" rx="5" fill={fill} stroke={stroke} strokeWidth="2" />
+          <circle cx="73" cy="60" r="24" stroke={detail} strokeWidth="1.5" />
+          <rect x="55" y="54" width="36" height="12" rx="2" fill={accent} fillOpacity="0.2" stroke={accent} strokeWidth="1.5" />
+          <text x="73" y="94" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontSize="8" fontWeight="700">
+            16-BIT
+          </text>
+          {/* Right: Attached Sega CD flip-top disc wing */}
+          <path
+            d="M124 28 H194 C208 28 218 42 218 65 C218 88 208 102 194 102 H124 Z"
+            fill={fill}
+            stroke={stroke}
+            strokeWidth="2"
+          />
+          <circle cx="170" cy="65" r="27" fill={alt} fillOpacity="0.14" stroke={alt} strokeWidth="1.8" />
+          <circle cx="170" cy="65" r="9" stroke={detail} strokeWidth="1.4" />
+          <text x="170" y="68" textAnchor="middle" fill={alt} fontFamily="var(--font-mono)" fontSize="8.5" fontWeight="700">
+            CD
+          </text>
         </g>
       );
 
@@ -666,46 +690,55 @@ function renderGadget(id: GadgetIconId) {
         </g>
       );
 
-    case 'pc_case':
+    case 'arcade_deck_2p':
       return (
         <g>
-          {/* Mid-tower ATX chassis */}
-          <rect x="68" y="18" width="104" height="94" rx="5" fill={fill} stroke={stroke} strokeWidth="2" />
-          {/* Tempered glass window */}
-          <rect x="76" y="26" width="66" height="76" rx="3" stroke={alt} strokeWidth="1.5" />
-          {/* Internal GPU + CPU cooler silhouette */}
-          <rect x="86" y="38" width="20" height="20" rx="3" stroke={detail} strokeWidth="1.5" />
-          <rect x="84" y="68" width="48" height="10" rx="2" fill={accent} fillOpacity="0.25" stroke={accent} strokeWidth="1.5" />
-          {/* Front mesh + fans */}
-          <line x1="150" y1="26" x2="150" y2="102" stroke={detail} strokeWidth="1.5" />
-          <circle cx="161" cy="42" r="7" stroke={detail} strokeWidth="1.4" />
-          <circle cx="161" cy="64" r="7" stroke={detail} strokeWidth="1.4" />
-          <circle cx="161" cy="86" r="7" stroke={detail} strokeWidth="1.4" />
+          {/* Wide 2-player tabletop arcade deck */}
+          <rect x="18" y="32" width="204" height="66" rx="7" fill={fill} stroke={stroke} strokeWidth="2" />
+          {/* Center divider + 1P/2P start buttons */}
+          <line x1="120" y1="36" x2="120" y2="94" stroke={detail} strokeWidth="1" strokeDasharray="3 3" />
+          <circle cx="109" cy="43" r="3" fill={accent} />
+          <circle cx="131" cy="43" r="3" fill={alt} />
+          {/* Player 1 stick + 6 buttons */}
+          <circle cx="44" cy="68" r="11" stroke={detail} strokeWidth="1.4" />
+          <circle cx="44" cy="68" r="6" fill={accent} />
+          {[68, 82, 96].map((cx) => (
+            <g key={`p1-${cx}`}>
+              <circle cx={cx} cy="60" r="4.5" stroke={stroke} strokeWidth="1.4" />
+              <circle cx={cx} cy="75" r="4.5" stroke={accent} strokeWidth="1.4" />
+            </g>
+          ))}
+          {/* Player 2 stick + 6 buttons */}
+          <circle cx="144" cy="68" r="11" stroke={detail} strokeWidth="1.4" />
+          <circle cx="144" cy="68" r="6" fill={alt} />
+          {[168, 182, 196].map((cx) => (
+            <g key={`p2-${cx}`}>
+              <circle cx={cx} cy="60" r="4.5" stroke={stroke} strokeWidth="1.4" />
+              <circle cx={cx} cy="75" r="4.5" stroke={alt} strokeWidth="1.4" />
+            </g>
+          ))}
         </g>
       );
 
-    case 'server_1u':
+    case 'wii_balance':
       return (
         <g>
-          {/* Rack ears */}
-          <rect x="18" y="44" width="12" height="40" rx="2" fill={fill} stroke={accent} strokeWidth="1.8" />
-          <rect x="210" y="44" width="12" height="40" rx="2" fill={fill} stroke={accent} strokeWidth="1.8" />
-          <circle cx="24" cy="54" r="2" fill={accent} />
-          <circle cx="24" cy="74" r="2" fill={accent} />
-          <circle cx="216" cy="54" r="2" fill={accent} />
-          <circle cx="216" cy="74" r="2" fill={accent} />
-          {/* 1U faceplate */}
-          <rect x="30" y="44" width="180" height="40" fill={fill} stroke={stroke} strokeWidth="2" />
-          {/* Drive bays */}
-          {[40, 74, 108, 142].map((x) => (
-            <rect key={x} x={x} y="52" width="28" height="24" rx="2" stroke={detail} strokeWidth="1.4" />
-          ))}
-          {/* Status LEDs */}
-          <circle cx="188" cy="58" r="3" fill={alt} />
-          <circle cx="198" cy="58" r="3" fill={accent} />
-          <text x="193" y="75" textAnchor="middle" fill={stroke} fontFamily="var(--font-mono)" fontSize="8.5" fontWeight="700">
-            1U
+          {/* Classic rounded white Wii Balance Board top view */}
+          <rect x="26" y="24" width="188" height="82" rx="12" fill={fill} stroke={stroke} strokeWidth="2" />
+          {/* Center balance seam */}
+          <line x1="120" y1="26" x2="120" y2="104" stroke={detail} strokeWidth="1.4" />
+          {/* Left & Right stance zones */}
+          <rect x="44" y="36" width="58" height="58" rx="8" stroke={detail} strokeWidth="1.3" strokeDasharray="4 3" />
+          <rect x="138" y="36" width="58" height="58" rx="8" stroke={detail} strokeWidth="1.3" strokeDasharray="4 3" />
+          <text x="73" y="69" textAnchor="middle" fill={detail} fontFamily="var(--font-mono)" fontSize="11" fontWeight="600">
+            L
           </text>
+          <text x="167" y="69" textAnchor="middle" fill={detail} fontFamily="var(--font-mono)" fontSize="11" fontWeight="600">
+            R
+          </text>
+          {/* Iconic front glowing power button */}
+          <rect x="108" y="100" width="24" height="8" rx="4" fill={alt} fillOpacity="0.24" stroke={alt} strokeWidth="1.6" />
+          <circle cx="120" cy="104" r="2" fill={alt} />
         </g>
       );
 
